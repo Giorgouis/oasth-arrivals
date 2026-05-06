@@ -7,7 +7,7 @@ def parse_route(route_key: str):
     route = route_key.split('_')[0]
     m = re.match(r"(\d+)([A-ZΑ-Ω]*)", route) #chatgpt regex magic
     if not m:
-        return 'None','None'
+        return 'T','1'
     num = str(int(m.group(1)))
     letter = m.group(2)
     return num, letter
@@ -55,13 +55,14 @@ class Stop:
 
 
 class Route:
+    stops_checked = {}
     def __init__(self, bus_number):
         self.bus_number = bus_number
         all_routes = self.__get_bus_routes()
         routes_info = map(self.__get_route_stops_info, all_routes)
         routes_info = map(self.__extract_data, routes_info)
         self.routes = list(routes_info)
-        self.stops_checked = {}
+        
 
     def __get_bus_routes(self):
         res = []
